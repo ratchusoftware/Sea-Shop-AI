@@ -1,0 +1,24 @@
+kind = "mobile"
+previewPath = "/sea-shop-mobile/"
+title = "Sea-Shop Mobile"
+description = "Sea-Shop mobile app for iOS and Android. Lets customers browse fresh fish by category, view product details with cut/weight options, manage their cart, checkout with saved addresses, and track order status — all with the Sea-Shop deep ocean blue and gold brand identity."
+version = "1.0.0"
+id = "artifacts/sea-shop-mobile"
+router = "expo-domain"
+
+[[services]]
+name = "expo"
+ensurePreviewReachable = "/status"
+paths = [ "/sea-shop-mobile/" ]
+localPort = 23925
+
+[services.development]
+run = "pnpm --filter @workspace/sea-shop-mobile run dev"
+
+[services.production]
+build = [ "pnpm", "--filter", "@workspace/sea-shop-mobile", "run", "build" ]
+run = [ "pnpm", "--filter", "@workspace/sea-shop-mobile", "run", "serve" ]
+
+[services.env]
+PORT = "23925"
+BASE_PATH = "/sea-shop-mobile/"
