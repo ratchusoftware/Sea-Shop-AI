@@ -1,0 +1,28 @@
+kind = "web"
+previewPath = "/"
+title = "Sea-Shop"
+description = "Sea-Shop is an enterprise-level online fish ordering platform. Customers can browse a rich catalog of fresh fish by category, customize cuts and weights, manage a cart, checkout with delivery slots, and track orders in real time. The admin panel includes product/category/order/customer management, inventory, offers, CMS, and analytics dashboards."
+version = "1.0.0"
+id = "artifacts/sea-shop"
+router = "path"
+
+[[services]]
+name = "web"
+paths = [ "/" ]
+localPort = 23820
+
+[services.development]
+run = "pnpm --filter @workspace/sea-shop run dev"
+
+[services.production]
+build = [ "pnpm", "--filter", "@workspace/sea-shop", "run", "build" ]
+serve = "static"
+publicDir = "artifacts/sea-shop/dist/public"
+
+[[services.production.rewrites]]
+from = "/*"
+to = "/index.html"
+
+[services.env]
+PORT = "23820"
+BASE_PATH = "/"

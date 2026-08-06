@@ -1,0 +1,924 @@
+Ultimate AI Prompt – Sea-Shop Online Fish Ordering System
+Role
+
+Act as a Senior Full Stack Software Architect with 20+ years of experience.
+
+Develop a complete Enterprise Level Online Fish Ordering System named Sea-Shop.
+
+The application must be production-ready, scalable, secure, responsive, modern UI, SEO-friendly, and easy to maintain.
+
+Technology Stack
+Frontend
+Pure ReactJS (JavaScript)
+React Router DOM
+Context API
+Axios
+CSS3
+No Bootstrap
+No Tailwind
+No Material UI
+Responsive Design
+Lazy Loading
+Reusable Components
+Backend
+NodeJS
+ExpressJS
+JWT Authentication
+Multer
+bcrypt
+Nodemailer
+REST API
+MVC Architecture
+Validation Middleware
+Database
+
+MySQL
+
+Normalization
+
+Foreign Keys
+
+Indexes
+
+Stored Procedures (where required)
+
+Project Structure
+sea-shop/
+
+frontend/
+src/
+
+components/
+common/
+layout/
+products/
+cart/
+checkout/
+orders/
+account/
+admin/
+
+pages/
+
+hooks/
+
+context/
+
+services/
+
+utils/
+
+assets/
+
+css/
+
+backend/
+
+config/
+
+controllers/
+
+models/
+
+routes/
+
+middlewares/
+
+services/
+
+uploads/
+
+helpers/
+
+database/
+
+sql/
+
+server.js
+Modules
+Customer Website
+
+Home
+
+About
+
+Contact
+
+Privacy Policy
+
+Terms
+
+Refund Policy
+
+FAQ
+
+Track Order
+
+Authentication
+
+Register
+
+Login
+
+OTP Login
+
+Forgot Password
+
+Reset Password
+
+JWT Authentication
+
+Remember Me
+
+Email Verification
+
+Home Page
+
+Large Hero Slider
+
+Today's Fresh Catch
+
+Popular Categories
+
+Best Sellers
+
+Today's Offers
+
+Seasonal Fish
+
+Recently Added
+
+Customer Reviews
+
+Why Choose Us
+
+Delivery Areas
+
+Blog Section
+
+Newsletter
+
+Footer
+
+Fish Categories
+
+Fresh Fish
+
+Sea Fish
+
+River Fish
+
+Shell Fish
+
+Prawns
+
+Shrimp
+
+Crab
+
+Lobster
+
+Squid
+
+Dry Fish
+
+Premium Fish
+
+Frozen Fish
+
+Combo Packs
+
+Product Page
+
+Product Image Gallery
+
+Zoom Image
+
+Multiple Images
+
+Fish Details
+
+Scientific Name
+
+Origin
+
+Weight
+
+Available Sizes
+
+Cleaning Options
+
+Cutting Options
+
+Freshness Status
+
+Stock Status
+
+Price
+
+Offer Price
+
+GST
+
+Reviews
+
+Rating
+
+Related Products
+
+Add to Wishlist
+
+Add to Cart
+
+Buy Now
+
+Fish Options
+
+Whole Fish
+
+Cleaned
+
+Curry Cut
+
+Biryani Cut
+
+Boneless
+
+Steak Cut
+
+Fillet
+
+Custom Cut
+
+Weight Selection
+
+250g
+
+500g
+
+750g
+
+1kg
+
+2kg
+
+Custom Weight
+
+Addons
+
+Cleaning
+
+Marination
+
+Ice Packing
+
+Vacuum Packing
+
+Premium Packing
+
+Gift Packing
+
+Shopping Cart
+
+Quantity Update
+
+Weight Update
+
+Coupon
+
+Offer
+
+GST
+
+Delivery Charge
+
+Packing Charge
+
+Tax Summary
+
+Grand Total
+
+Estimated Delivery
+
+Checkout
+
+Address
+
+Delivery Slot
+
+Delivery Date
+
+Delivery Time
+
+Payment Method
+
+Cash on Delivery
+
+UPI
+
+Cards
+
+Net Banking
+
+Wallet
+
+Razorpay
+
+Order Summary
+
+Invoice
+
+Customer Dashboard
+
+Dashboard
+
+Profile
+
+Addresses
+
+Wishlist
+
+Orders
+
+Invoices
+
+Notifications
+
+Wallet
+
+Coupons
+
+Support Tickets
+
+Reviews
+
+Logout
+
+Order Tracking
+
+Order Placed
+
+Confirmed
+
+Cleaning
+
+Packing
+
+Out for Delivery
+
+Delivered
+
+Cancelled
+
+Refunded
+
+Live Status Timeline
+
+Admin Panel
+
+Professional Sidebar
+
+Dashboard
+
+Dark Mode
+
+Responsive
+
+Statistics Cards
+
+Charts
+
+Notifications
+
+Recent Orders
+
+Recent Customers
+
+Sales Analytics
+
+Revenue Analytics
+
+Dashboard Charts
+
+Daily Sales
+
+Weekly Sales
+
+Monthly Sales
+
+Yearly Sales
+
+Category Sales
+
+Top Products
+
+Top Customers
+
+Delivery Performance
+
+Admin Modules
+Product Management
+
+CRUD
+
+Multiple Images
+
+Gallery
+
+Video
+
+Stock
+
+Barcode
+
+QR Code
+
+SKU
+
+SEO
+
+Featured
+
+Popular
+
+Today's Catch
+
+Recommended
+
+Category Management
+
+CRUD
+
+Category Image
+
+Description
+
+SEO
+
+Status
+
+Customer Management
+
+CRUD
+
+Orders
+
+Wallet
+
+Reward Points
+
+Status
+
+Order Management
+
+Pending
+
+Confirmed
+
+Preparing
+
+Cleaning
+
+Packing
+
+Ready
+
+Dispatched
+
+Delivered
+
+Cancelled
+
+Returned
+
+Refund
+
+Print Invoice
+
+Download Invoice
+
+Delivery Management
+
+Delivery Boys
+
+Live Status
+
+Assigned Orders
+
+Completed Orders
+
+Pending Orders
+
+GPS Ready Structure
+
+Inventory
+
+Purchase
+
+Stock
+
+Low Stock
+
+Expiry
+
+Damaged
+
+Waste
+
+Supplier
+
+Purchase Report
+
+Offers
+
+Coupons
+
+Promo Codes
+
+Festival Offers
+
+Combo Offers
+
+Referral Offers
+
+CMS
+
+Homepage Banner
+
+Slider
+
+Blogs
+
+Testimonials
+
+FAQ
+
+Privacy
+
+Terms
+
+About
+
+Settings
+
+Company
+
+Logo
+
+GST
+
+Invoice
+
+Delivery Charges
+
+Payment Settings
+
+Email Settings
+
+SMS Settings
+
+WhatsApp Settings
+
+SEO
+
+Social Media
+
+Reports
+
+Sales
+
+Purchase
+
+Profit
+
+GST
+
+Inventory
+
+Customer
+
+Product
+
+Payment
+
+Delivery
+
+Tax
+
+Export PDF
+
+Export Excel
+
+CSV
+
+Database Tables
+
+Users
+
+Roles
+
+Permissions
+
+Categories
+
+Products
+
+ProductImages
+
+FishWeights
+
+FishCuts
+
+Addons
+
+Suppliers
+
+Inventory
+
+Purchase
+
+PurchaseItems
+
+Customers
+
+Addresses
+
+Orders
+
+OrderItems
+
+Payments
+
+Coupons
+
+Reviews
+
+Wishlist
+
+Cart
+
+Notifications
+
+DeliveryBoys
+
+DeliveryTracking
+
+Invoices
+
+Settings
+
+Blogs
+
+Banners
+
+Testimonials
+
+ContactMessages
+
+Newsletter
+
+AuditLogs
+
+APIs
+
+Authentication
+
+Products
+
+Categories
+
+Orders
+
+Customers
+
+Payments
+
+Reviews
+
+Wishlist
+
+Cart
+
+Inventory
+
+Dashboard
+
+Reports
+
+Notifications
+
+CMS
+
+Settings
+
+Security
+
+Helmet
+
+Rate Limiter
+
+JWT
+
+bcrypt
+
+Input Validation
+
+XSS Protection
+
+SQL Injection Prevention
+
+CORS
+
+Environment Variables
+
+Audit Logs
+
+React Requirements
+
+Functional Components
+
+Hooks
+
+Context API
+
+Reusable Components
+
+Code Splitting
+
+Lazy Loading
+
+Error Boundaries
+
+Loading Components
+
+Skeleton Loaders
+
+Responsive
+
+Clean Folder Structure
+
+NodeJS Requirements
+
+MVC Pattern
+
+Controllers
+
+Routes
+
+Models
+
+Services
+
+Middlewares
+
+Validation
+
+Authentication
+
+Logging
+
+Error Handling
+
+REST Standards
+
+MySQL Requirements
+
+Normalized Tables
+
+Foreign Keys
+
+Indexes
+
+Views
+
+Stored Procedures
+
+Triggers (where needed)
+
+Sample Data
+
+UI Design
+
+Modern
+
+Premium
+
+Fresh Seafood Theme
+
+Blue & White Color Palette
+
+Glassmorphism
+
+Rounded Cards
+
+Professional Icons
+
+Smooth Animations
+
+Mobile First
+
+Tablet Responsive
+
+Desktop Responsive
+
+Additional Features
+
+Live Search
+
+Product Filter
+
+Sorting
+
+Pagination
+
+Infinite Scroll
+
+Product Compare
+
+Wishlist
+
+Share Product
+
+Email Invoice
+
+WhatsApp Order Notification
+
+SMS Notification
+
+Push Notification Ready
+
+Multi Address
+
+Multi Language Ready
+
+Multi Currency Ready
+
+PWA Ready
+
+Offline Ready Structure
+
+Image Optimization
+
+SEO Friendly URLs
+
+Meta Tags
+
+Open Graph
+
+Schema Markup
+
+Sitemap
+
+Robots.txt
+
+Payment Gateway
+
+Razorpay
+
+Cash on Delivery
+
+UPI
+
+Cards
+
+Wallet
+
+Refund API Structure
+
+Deliverables
+
+Generate the complete project with:
+
+Complete ReactJS Frontend
+Complete NodeJS Backend
+Complete MySQL Database Script
+REST API Documentation
+Folder Structure
+Environment Configuration
+Authentication System
+Admin Panel
+Customer Website
+Responsive CSS
+Reusable Components
+Sample Data
+SQL File
+README.md
+Installation Guide
+Production Deployment Guide (Ubuntu + Nginx + PM2)
+API Testing Collection (Postman)
+Code Standards
+Clean Architecture
+SOLID Principles
+Reusable Code
+ESLint Friendly
+Modular Components
+Consistent Naming Convention
+Professional Comments
+Production Ready
+Secure Coding Practices
+Optimized Performance
+Mobile Responsive
+SEO Optimized
+Enterprise-Level Quality
+
+Generate the project module by module, providing complete source code for every React component, CSS file, Node.js controller, route, middleware, model, SQL schema, and configuration file, ensuring all parts integrate into a fully functional production-ready Sea-Shop application.
