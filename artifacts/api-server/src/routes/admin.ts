@@ -5,6 +5,7 @@ import {
   addressesTable,
 } from "@workspace/db";
 import { requireAuth, requireAdmin } from "../lib/auth";
+import { sendOrderNotifications, type NotificationPayload } from "../lib/notifications";
 
 const router: IRouter = Router();
 
@@ -125,6 +126,46 @@ router.patch("/admin/orders/:id/status", async (req, res): Promise<void> => {
   if (!order) { res.status(404).json({ error: "Order not found" }); return; }
 
   await db.insert(orderTrackingTable).values({ orderId: id, status });
+
+  // Send email + WhatsApp notification to customer (fire-and-forget)
+  (async () => {
+    try {
+      const [customer] = await db.select().from(usersTable).where(eq(usersTable.id, order.userId)).limit(1);
+      if (!customer) return;
+
+      const orderItems = await db.select({ oi: orderItemsTable, p: productsTable })
+        .from(orderItemsTable)
+        .leftJoin(productsTable, eq(orderItemsTable.productId, productsTable.id))
+        .where(eq(orderItemsTable.orderId, id));
+
+      const notifPayload: NotificationPayload = {
+        orderId: id,
+        customerName: customer.name,
+        customerEmail: customer.email,
+        customerPhone: customer.phone,
+        status,
+        items: orderItems.map((r) => ({
+          productName: r.p?.name ?? "Unknown",
+          quantity: r.oi.quantity,
+          weight: r.oi.weight,
+          cut: r.oi.cut,
+          unitPrice: r.oi.unitPrice,
+          totalPrice: r.oi.totalPrice,
+        })),
+        subtotal: order.subtotal,
+        deliveryCharge: order.deliveryCharge,
+        packingCharge: order.packingCharge,
+        gst: order.gst,
+        discount: order.discount,
+        total: order.total,
+        deliveryDate: order.deliveryDate,
+        deliverySlot: order.deliverySlot,
+        paymentMethod: order.paymentMethod,
+      };
+
+      await sendOrderNotifications(notifPayload);
+    } catch { /* already logged inside sendOrderNotifications */ }
+  })();
 
   res.json({ ...order, items: [], address: null, trackingTimeline: [] });
 });

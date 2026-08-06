@@ -1,7 +1,8 @@
 import { Router, type IRouter } from "express";
 import { eq, and, desc } from "drizzle-orm";
-import { db, ordersTable, orderItemsTable, orderTrackingTable, cartItemsTable, addressesTable, productsTable } from "@workspace/db";
+import { db, ordersTable, orderItemsTable, orderTrackingTable, cartItemsTable, addressesTable, productsTable, usersTable } from "@workspace/db";
 import { requireAuth } from "../lib/auth";
+import { sendOrderNotifications, type NotificationPayload } from "../lib/notifications";
 
 const router: IRouter = Router();
 
@@ -133,7 +134,40 @@ router.post("/orders", requireAuth, async (req, res): Promise<void> => {
   await db.insert(orderTrackingTable).values({ orderId: order.id, status: "placed" });
   await db.delete(cartItemsTable).where(eq(cartItemsTable.sessionId, sessionId));
 
-  res.status(201).json(await buildOrderResponse(order));
+  const orderResponse = await buildOrderResponse(order);
+
+  // Fetch customer details for notifications
+  const [customer] = await db.select().from(usersTable).where(eq(usersTable.id, req.userId!)).limit(1);
+  if (customer) {
+    const notifPayload: NotificationPayload = {
+      orderId: order.id,
+      customerName: customer.name,
+      customerEmail: customer.email,
+      customerPhone: customer.phone,
+      status: "placed",
+      items: orderResponse.items.map((i) => ({
+        productName: i.productName,
+        quantity: i.quantity,
+        weight: i.weight,
+        cut: i.cut,
+        unitPrice: i.unitPrice,
+        totalPrice: i.totalPrice,
+      })),
+      subtotal: order.subtotal,
+      deliveryCharge: order.deliveryCharge,
+      packingCharge: order.packingCharge,
+      gst: order.gst,
+      discount: order.discount,
+      total: order.total,
+      deliveryDate: order.deliveryDate,
+      deliverySlot: order.deliverySlot,
+      paymentMethod: order.paymentMethod,
+    };
+    // Fire-and-forget — don't block the response
+    sendOrderNotifications(notifPayload).catch(() => {});
+  }
+
+  res.status(201).json(orderResponse);
 });
 
 router.get("/orders/:id", requireAuth, async (req, res): Promise<void> => {
