@@ -1,10 +1,9 @@
 import { CustomerLayout } from "@/components/layout/CustomerLayout";
 import { useGetOrder, getGetOrderQueryKey } from "@workspace/api-client-react";
-import { useLocation } from "wouter";
-import { useState, useEffect } from "react";
+import { useState } from "react";
 import { Input } from "@/components/ui/input";
 import { Button } from "@/components/ui/button";
-import { Search, CheckCircle2, Circle, Package, Truck, Home } from "lucide-react";
+import { Search, CheckCircle2, Circle, Package, Truck, Home, CreditCard, Banknote, Smartphone } from "lucide-react";
 import { cn } from "@/lib/utils";
 import { formatDate } from "@/lib/format";
 
@@ -116,11 +115,37 @@ export default function TrackOrderPage() {
               </div>
             </div>
 
-            <div className="mt-12 pt-8 border-t">
-              <h3 className="font-bold mb-4">Delivery Address</h3>
-              <p className="text-sm text-muted-foreground">{order.address.fullName}</p>
-              <p className="text-sm text-muted-foreground">{order.address.line1}, {order.address.city}</p>
-              <p className="text-sm text-muted-foreground">{order.address.phone}</p>
+            <div className="mt-12 pt-8 border-t grid sm:grid-cols-2 gap-8">
+              <div>
+                <h3 className="font-bold mb-4">Delivery Address</h3>
+                <p className="text-sm text-muted-foreground">{order.address?.fullName}</p>
+                <p className="text-sm text-muted-foreground">{order.address?.line1}, {order.address?.city}</p>
+                <p className="text-sm text-muted-foreground">{order.address?.phone}</p>
+              </div>
+
+              <div>
+                <h3 className="font-bold mb-4">Payment</h3>
+                <div className="flex items-center gap-2 text-sm text-muted-foreground">
+                  {order.paymentMethod === "cod" && <><Banknote className="h-4 w-4" /> Cash on Delivery</>}
+                  {order.paymentMethod === "upi" && <><Smartphone className="h-4 w-4" /> UPI</>}
+                  {order.paymentMethod === "card" && <><CreditCard className="h-4 w-4" /> Card</>}
+                  {order.paymentMethod === "wallet" && <><CreditCard className="h-4 w-4" /> Wallet</>}
+                </div>
+                {(order as any).razorpayPaymentId && (
+                  <p className="text-xs text-muted-foreground mt-1 font-mono">
+                    ID: {(order as any).razorpayPaymentId}
+                  </p>
+                )}
+                <div className="mt-2">
+                  {order.paymentMethod === "cod" ? (
+                    <span className="inline-block text-xs bg-yellow-100 text-yellow-800 dark:bg-yellow-900/30 dark:text-yellow-400 px-2 py-0.5 rounded font-medium">Pay on Delivery</span>
+                  ) : (order as any).razorpayPaymentId ? (
+                    <span className="inline-block text-xs bg-green-100 text-green-800 dark:bg-green-900/30 dark:text-green-400 px-2 py-0.5 rounded font-medium">✓ Paid</span>
+                  ) : (
+                    <span className="inline-block text-xs bg-orange-100 text-orange-800 dark:bg-orange-900/30 dark:text-orange-400 px-2 py-0.5 rounded font-medium">Payment Pending</span>
+                  )}
+                </div>
+              </div>
             </div>
           </div>
         )}

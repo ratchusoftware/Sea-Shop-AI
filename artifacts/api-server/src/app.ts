@@ -26,6 +26,8 @@ app.use(
   }),
 );
 app.use(cors());
+// Raw body capture for Razorpay webhook signature verification
+app.use("/api/payments/webhook", express.raw({ type: "*/*" }));
 app.use(express.json());
 app.use(express.urlencoded({ extended: true }));
 

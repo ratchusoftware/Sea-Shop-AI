@@ -18,6 +18,8 @@ tags:
     description: Fish products
   - name: cart
     description: Shopping cart
+  - name: payments
+    description: Online payment via Razorpay
   - name: orders
     description: Orders
   - name: addresses
@@ -692,6 +694,86 @@ paths:
             application/json:
               schema:
                 $ref: "#/components/schemas/Order"
+
+  # ── Payments (Razorpay) ───────────────────────────────────────────────────
+  /payments/create-order:
+    post:
+      operationId: createPaymentOrder
+      tags: [payments]
+      summary: Create a Razorpay payment session for online payment
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/PaymentOrderInput"
+      responses:
+        "200":
+          description: Razorpay order details
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/PaymentOrderResponse"
+        "400":
+          description: Bad request
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorResponse"
+        "503":
+          description: Payment gateway not configured
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorResponse"
+
+  /payments/verify:
+    post:
+      operationId: verifyPayment
+      tags: [payments]
+      summary: Verify Razorpay payment signature and confirm order
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/PaymentVerifyInput"
+      responses:
+        "200":
+          description: Verified order
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Order"
+        "400":
+          description: Verification failed
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorResponse"
+
+  /payments/webhook:
+    post:
+      operationId: razorpayWebhook
+      tags: [payments]
+      summary: Razorpay webhook endpoint for server-side payment events
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              additionalProperties: true
+      responses:
+        "200":
+          description: Webhook received
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  received:
+                    type: boolean
 
   # ── Wishlist ──────────────────────────────────────────────────────────────
   /wishlist:
@@ -1478,6 +1560,10 @@ components:
           type: ["string", "null"]
         deliveryDate:
           type: ["string", "null"]
+        razorpayOrderId:
+          type: ["string", "null"]
+        razorpayPaymentId:
+          type: ["string", "null"]
         trackingTimeline:
           type: array
           items:
@@ -1498,6 +1584,50 @@ components:
         deliverySlot:
           type: string
         deliveryDate:
+          type: string
+
+    PaymentOrderInput:
+      type: object
+      required: [addressId, paymentMethod]
+      properties:
+        addressId:
+          type: integer
+        paymentMethod:
+          type: string
+          enum: [upi, card, wallet]
+        deliverySlot:
+          type: string
+        deliveryDate:
+          type: string
+
+    PaymentOrderResponse:
+      type: object
+      required: [orderId, razorpayOrderId, amount, currency, keyId]
+      properties:
+        orderId:
+          type: integer
+        razorpayOrderId:
+          type: string
+        amount:
+          type: integer
+          description: Amount in paise
+        currency:
+          type: string
+        keyId:
+          type: string
+          description: Razorpay public key for checkout modal
+
+    PaymentVerifyInput:
+      type: object
+      required: [orderId, razorpayOrderId, razorpayPaymentId, razorpaySignature]
+      properties:
+        orderId:
+          type: integer
+        razorpayOrderId:
+          type: string
+        razorpayPaymentId:
+          type: string
+        razorpaySignature:
           type: string
 
     TrackingEvent:

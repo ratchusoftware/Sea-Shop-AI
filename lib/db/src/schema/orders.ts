@@ -25,6 +25,8 @@ export const ordersTable = pgTable("orders", {
   paymentMethod: paymentMethodEnum("payment_method").notNull().default("cod"),
   deliverySlot: text("delivery_slot"),
   deliveryDate: date("delivery_date", { mode: "string" }),
+  razorpayOrderId: text("razorpay_order_id"),
+  razorpayPaymentId: text("razorpay_payment_id"),
   createdAt: timestamp("created_at", { withTimezone: true }).notNull().defaultNow(),
   updatedAt: timestamp("updated_at", { withTimezone: true }).notNull().defaultNow().$onUpdate(() => new Date()),
 });
