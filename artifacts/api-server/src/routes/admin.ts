@@ -31,11 +31,14 @@ router.get("/admin/stats", async (_req, res): Promise<void> => {
     .orderBy(desc(ordersTable.createdAt))
     .limit(5);
 
-  const topProductRows = await db.select({ p: productsTable, sold: sql<number>`coalesce(sum(oi.quantity),0)::int` })
+  const topProductRows = await db.select({
+    p: productsTable,
+    sold: sql<number>`coalesce(sum(${orderItemsTable.quantity}), 0)::int`,
+  })
     .from(productsTable)
     .leftJoin(orderItemsTable, eq(productsTable.id, orderItemsTable.productId))
     .groupBy(productsTable.id)
-    .orderBy(desc(sql`sum(oi.quantity)`))
+    .orderBy(desc(sql`coalesce(sum(${orderItemsTable.quantity}), 0)`))
     .limit(5);
 
   res.json({

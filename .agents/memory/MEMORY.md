@@ -1,0 +1,1 @@
+- [Sea-Shop auth contract](sea-shop-auth.md) — the web client must persist and attach the API's bearer token; the API does not use browser session cookies.
