@@ -1,0 +1,19 @@
+kind = "design-system"
+previewPath = "/sea-shop-oceanic/"
+title = "Sea-Shop Oceanic"
+description = "The shared visual language for Sea-Shop web and mobile experiences: deep ocean blue, warm market gold, sea-glass neutrals, editorial serif headings, and practical seafood commerce components."
+version = "1.0.0"
+id = "artifacts/sea-shop-oceanic"
+router = "path"
+
+[[services]]
+name = "web"
+paths = [ "/sea-shop-oceanic/" ]
+localPort = 20361
+
+[services.development]
+run = "pnpm --filter @workspace/sea-shop-oceanic run dev"
+
+[services.env]
+PORT = "20361"
+BASE_PATH = "/sea-shop-oceanic/"

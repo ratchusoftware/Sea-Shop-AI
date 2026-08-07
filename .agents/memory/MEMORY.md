@@ -3,3 +3,4 @@
 - [Sea-Shop Expo tabs](sea-shop-expo-tabs.md) — avoid experimental NativeTabs/SymbolView imports in the shared tab layout when Android Expo Go must start reliably.
 - [Sea-Shop Expo Go startup](sea-shop-expo-go-startup.md) — keep Expo Go startup free of custom-native keyboard providers and extra icon-font gates.
 - [Sea-Shop web preview](sea-shop-web-preview.md) — if the web workflow says running but the preview is blank, verify the configured artifact port before changing frontend code.
+- [Sea-Shop Oceanic scope](sea-shop-oceanic-scope.md) — the extracted system owns reusable tokens/primitives; migrate app screens only after explicit approval.
