@@ -1,3 +1,4 @@
 - [Sea-Shop auth contract](sea-shop-auth.md) — the web client must persist and attach the API's bearer token; the API does not use browser session cookies.
 - [Sea-Shop mobile icons](sea-shop-mobile-icons.md) — load Expo vector icon fonts at the root before rendering to avoid missing Android glyphs.
 - [Sea-Shop Expo tabs](sea-shop-expo-tabs.md) — avoid experimental NativeTabs/SymbolView imports in the shared tab layout when Android Expo Go must start reliably.
+- [Sea-Shop Expo Go startup](sea-shop-expo-go-startup.md) — keep Expo Go startup free of custom-native keyboard providers and extra icon-font gates.

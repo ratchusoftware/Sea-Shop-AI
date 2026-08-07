@@ -12,7 +12,7 @@ import {
 import { useRouter } from 'expo-router';
 import { Ionicons } from '@expo/vector-icons';
 import * as Haptics from 'expo-haptics';
-import { KeyboardAwareScrollView } from 'react-native-keyboard-controller';
+import { KeyboardAwareScrollViewCompat } from '@/components/KeyboardAwareScrollViewCompat';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { useLoginUser } from '@workspace/api-client-react';
 import { useColors } from '@/hooks/useColors';
@@ -71,8 +71,7 @@ export default function LoginScreen() {
         <View style={{ width: 32 }} />
       </View>
 
-      <KeyboardAwareScrollView
-        bottomOffset={16}
+      <KeyboardAwareScrollViewCompat
         keyboardShouldPersistTaps="handled"
         contentContainerStyle={[styles.scrollContent, { paddingBottom: bottomPad + 24 }]}
         showsVerticalScrollIndicator={false}
@@ -176,7 +175,7 @@ export default function LoginScreen() {
             </TouchableOpacity>
           </View>
         </View>
-      </KeyboardAwareScrollView>
+      </KeyboardAwareScrollViewCompat>
     </View>
   );
 }

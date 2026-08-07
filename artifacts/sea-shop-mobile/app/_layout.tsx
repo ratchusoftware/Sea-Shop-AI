@@ -1,7 +1,6 @@
 import React, { useEffect } from 'react';
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
 import { GestureHandlerRootView } from 'react-native-gesture-handler';
-import { KeyboardProvider } from 'react-native-keyboard-controller';
 import { SafeAreaProvider } from 'react-native-safe-area-context';
 import { ErrorBoundary } from '@/components/ErrorBoundary';
 import {
@@ -19,8 +18,6 @@ import {
 } from '@expo-google-fonts/playfair-display';
 import { Stack } from 'expo-router';
 import * as SplashScreen from 'expo-splash-screen';
-import { useFonts as useIconFonts } from 'expo-font';
-import { Feather, Ionicons } from '@expo/vector-icons';
 import { setBaseUrl } from '@workspace/api-client-react';
 import { AuthProvider } from '@/context/AuthContext';
 
@@ -82,16 +79,11 @@ export default function RootLayout() {
     PlayfairDisplay_700Bold,
   });
 
-  // Android can render the layout before @expo/vector-icons has loaded its
-  // bundled font files, leaving blank boxes where Ionicons/Feather glyphs
-  // should be. Load the icon fonts as part of the same startup gate.
-  const [iconsLoaded, iconsError] = useIconFonts({
-    ...Ionicons.font,
-    ...Feather.font,
-  });
-
-  const fontsLoaded = sansLoaded && serifLoaded && iconsLoaded;
-  const fontError = sansError || serifError || iconsError;
+  // @expo/vector-icons manages its bundled glyph fonts through the icon
+  // components. Keep the startup gate limited to the app's text fonts so a
+  // font-loader failure cannot prevent Expo Go from mounting the native app.
+  const fontsLoaded = sansLoaded && serifLoaded;
+  const fontError = sansError || serifError;
 
   useEffect(() => {
     if (fontsLoaded || fontError) {
@@ -107,9 +99,7 @@ export default function RootLayout() {
         <QueryClientProvider client={queryClient}>
           <AuthProvider>
             <GestureHandlerRootView style={{ flex: 1 }}>
-              <KeyboardProvider>
-                <RootLayoutNav />
-              </KeyboardProvider>
+              <RootLayoutNav />
             </GestureHandlerRootView>
           </AuthProvider>
         </QueryClientProvider>

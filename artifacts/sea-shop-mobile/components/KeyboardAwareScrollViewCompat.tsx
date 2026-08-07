@@ -1,32 +1,32 @@
-import { Platform, ScrollView, ScrollViewProps } from 'react-native';
 import {
-  KeyboardAwareScrollView,
-  KeyboardAwareScrollViewProps,
-} from 'react-native-keyboard-controller';
+  KeyboardAvoidingView,
+  KeyboardAvoidingViewProps,
+  Platform,
+  ScrollView,
+  ScrollViewProps,
+} from 'react-native';
 
-type Props = KeyboardAwareScrollViewProps & ScrollViewProps;
+type Props = KeyboardAvoidingViewProps & ScrollViewProps;
 
 export function KeyboardAwareScrollViewCompat({
   children,
   keyboardShouldPersistTaps = 'handled',
+  contentContainerStyle,
   ...props
 }: Props) {
-  if (Platform.OS === 'web') {
-    return (
+  return (
+    <KeyboardAvoidingView
+      behavior={Platform.OS === 'ios' ? 'padding' : undefined}
+      style={{ flex: 1 }}
+      {...props}
+    >
       <ScrollView
         keyboardShouldPersistTaps={keyboardShouldPersistTaps}
-        {...props}
+        contentContainerStyle={contentContainerStyle}
+        showsVerticalScrollIndicator={false}
       >
         {children}
       </ScrollView>
-    );
-  }
-  return (
-    <KeyboardAwareScrollView
-      keyboardShouldPersistTaps={keyboardShouldPersistTaps}
-      {...props}
-    >
-      {children}
-    </KeyboardAwareScrollView>
+    </KeyboardAvoidingView>
   );
 }
