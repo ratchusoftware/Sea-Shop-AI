@@ -1,5 +1,6 @@
 import { Link, useLocation } from "wouter";
-import { Search, ShoppingBag, User, Menu, Fish, Anchor } from "lucide-react";
+import { useEffect, useState } from "react";
+import { ShoppingBag, Menu, X, Fish } from "lucide-react";
 import { useAuth } from "@/contexts/auth-context";
 import { useCart } from "@/contexts/cart-context";
 import { Button } from "@/components/ui/button";
@@ -16,6 +17,11 @@ export function Navbar() {
   const { user, logout } = useAuth();
   const { cart } = useCart();
   const [location, setLocation] = useLocation();
+  const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
+
+  useEffect(() => {
+    setIsMobileMenuOpen(false);
+  }, [location]);
 
   const handleLogout = async () => {
     await logout();
@@ -95,11 +101,108 @@ export function Navbar() {
             </div>
           )}
 
-          <Button variant="ghost" size="icon" className="md:hidden">
-            <Menu className="h-5 w-5" />
+          <Button
+            variant="ghost"
+            size="icon"
+            className="md:hidden"
+            type="button"
+            aria-label={isMobileMenuOpen ? "Close navigation menu" : "Open navigation menu"}
+            aria-expanded={isMobileMenuOpen}
+            aria-controls="mobile-navigation"
+            onClick={() => setIsMobileMenuOpen((open) => !open)}
+          >
+            {isMobileMenuOpen ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
           </Button>
         </div>
       </div>
+
+      {isMobileMenuOpen && (
+        <div
+          id="mobile-navigation"
+          className="border-t bg-background px-4 py-4 shadow-lg md:hidden"
+        >
+          <nav aria-label="Mobile navigation" className="flex flex-col gap-1">
+            <Link
+              href="/products"
+              className="rounded-md px-3 py-3 text-sm font-medium text-foreground hover:bg-muted"
+              onClick={() => setIsMobileMenuOpen(false)}
+            >
+              Fresh Catch
+            </Link>
+            <Link
+              href="/products?category=fillet"
+              className="rounded-md px-3 py-3 text-sm font-medium text-foreground hover:bg-muted"
+              onClick={() => setIsMobileMenuOpen(false)}
+            >
+              Fillets
+            </Link>
+            <Link
+              href="/about"
+              className="rounded-md px-3 py-3 text-sm font-medium text-foreground hover:bg-muted"
+              onClick={() => setIsMobileMenuOpen(false)}
+            >
+              Our Story
+            </Link>
+            <Link
+              href="/track-order"
+              className="rounded-md px-3 py-3 text-sm font-medium text-foreground hover:bg-muted"
+              onClick={() => setIsMobileMenuOpen(false)}
+            >
+              Track Order
+            </Link>
+
+            {!user && (
+              <div className="mt-3 grid grid-cols-2 gap-2 border-t pt-4">
+                <Button
+                  variant="outline"
+                  onClick={() => {
+                    setIsMobileMenuOpen(false);
+                    setLocation("/login");
+                  }}
+                >
+                  Log in
+                </Button>
+                <Button
+                  onClick={() => {
+                    setIsMobileMenuOpen(false);
+                    setLocation("/register");
+                  }}
+                >
+                  Sign up
+                </Button>
+              </div>
+            )}
+
+            {user && (
+              <div className="mt-3 flex flex-col gap-1 border-t pt-3">
+                {user.role === "admin" && (
+                  <Link
+                    href="/admin"
+                    className="rounded-md px-3 py-3 text-sm font-medium text-foreground hover:bg-muted"
+                    onClick={() => setIsMobileMenuOpen(false)}
+                  >
+                    Admin Dashboard
+                  </Link>
+                )}
+                <Link
+                  href="/account"
+                  className="rounded-md px-3 py-3 text-sm font-medium text-foreground hover:bg-muted"
+                  onClick={() => setIsMobileMenuOpen(false)}
+                >
+                  My Account
+                </Link>
+                <button
+                  type="button"
+                  className="rounded-md px-3 py-3 text-left text-sm font-medium text-destructive hover:bg-muted"
+                  onClick={handleLogout}
+                >
+                  Log out
+                </button>
+              </div>
+            )}
+          </nav>
+        </div>
+      )}
     </header>
   );
 }

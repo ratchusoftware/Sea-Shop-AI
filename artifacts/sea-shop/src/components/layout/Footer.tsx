@@ -30,6 +30,7 @@ export function Footer() {
             <h4 className="font-serif font-bold text-lg mb-4 text-white">Support</h4>
             <ul className="space-y-2 text-sm text-primary-foreground/80">
               <li><Link href="/track-order" className="hover:text-accent transition-colors">Track Order</Link></li>
+              <li><Link href="/about" className="hover:text-accent transition-colors">Our Story</Link></li>
               <li><Link href="/contact" className="hover:text-accent transition-colors">Contact Us</Link></li>
               <li><Link href="/faq" className="hover:text-accent transition-colors">FAQ</Link></li>
               <li><Link href="/shipping" className="hover:text-accent transition-colors">Shipping Policy</Link></li>

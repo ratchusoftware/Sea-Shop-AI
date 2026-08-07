@@ -14,6 +14,7 @@ import CartPage from '@/pages/cart';
 import CheckoutPage from '@/pages/checkout';
 import LoginPage from '@/pages/auth/login';
 import RegisterPage from '@/pages/auth/register';
+import AboutPage from '@/pages/about';
 
 // Admin Pages
 import AdminDashboard from '@/pages/admin/dashboard';
@@ -50,6 +51,7 @@ function Router() {
       <Route path="/cart" component={CartPage} />
       <Route path="/checkout" component={CheckoutPage} />
       <Route path="/track-order" component={TrackOrderPage} />
+      <Route path="/about" component={AboutPage} />
       <Route path="/login" component={LoginPage} />
       <Route path="/register" component={RegisterPage} />
 
