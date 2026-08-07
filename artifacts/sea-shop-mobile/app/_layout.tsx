@@ -19,6 +19,8 @@ import {
 } from '@expo-google-fonts/playfair-display';
 import { Stack } from 'expo-router';
 import * as SplashScreen from 'expo-splash-screen';
+import { useFonts as useIconFonts } from 'expo-font';
+import { Feather, Ionicons } from '@expo/vector-icons';
 import { setBaseUrl } from '@workspace/api-client-react';
 import { AuthProvider } from '@/context/AuthContext';
 
@@ -80,8 +82,16 @@ export default function RootLayout() {
     PlayfairDisplay_700Bold,
   });
 
-  const fontsLoaded = sansLoaded && serifLoaded;
-  const fontError = sansError || serifError;
+  // Android can render the layout before @expo/vector-icons has loaded its
+  // bundled font files, leaving blank boxes where Ionicons/Feather glyphs
+  // should be. Load the icon fonts as part of the same startup gate.
+  const [iconsLoaded, iconsError] = useIconFonts({
+    ...Ionicons.font,
+    ...Feather.font,
+  });
+
+  const fontsLoaded = sansLoaded && serifLoaded && iconsLoaded;
+  const fontError = sansError || serifError || iconsError;
 
   useEffect(() => {
     if (fontsLoaded || fontError) {
